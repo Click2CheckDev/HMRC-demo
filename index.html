@@ -1992,19 +1992,7 @@
   // range, so none of these can belong to a real person.
   const DEMO_APPLICANTS = [
     {
-      label: "Marcy Okonjo — PAYE payroll only (no SA302), needs HMRC consent",
-      // PAYE only, as the label says: employed, no Self Assessment return. This
-      // was MIXED, so the usual case showed self-employment and an SA302 title.
-      outcome: "CONSENT", reportKind: "PAYE_ONLY",
-      firstName: "Marcy", lastName: "Okonjo", dob: "1985-03-14", niNumber: "QQ123456C",
-      addressLine1: "12 Quayside", postalCode: "NE1 1AQ",
-      email: "marcy.okonjo@example.com", mobile: "07700 900102",
-      customerReference: "ABC-1042", employerName: "Northgate Logistics Ltd",
-      workEmail: "m.okonjo@northgate-logistics.example", workPhone: "0191 498 0102",
-      verificationType: "VOI", identifyingPurpose: "MO",
-    },
-    {
-      label: "Alan Pettifer — PAYE payroll only (no SA302), instant match",
+      label: "Alan Pettifer — PAYE payroll only, instant match",
       outcome: "INSTANT", reportKind: "PAYE_ONLY",
       firstName: "Alan", lastName: "Pettifer", dob: "1979-11-02", niNumber: "QQ123457C",
       addressLine1: "4 Grainger Street", postalCode: "NE1 5JQ",
@@ -2012,26 +2000,6 @@
       customerReference: "ABC-1041", employerName: "Northgate Logistics",
       workEmail: "a.pettifer@northgate-logistics.example", workPhone: "0191 498 0101",
       verificationType: "VOI", identifyingPurpose: "MO",
-    },
-    {
-      label: "Dev Ramanathan — self-employed: SA302 only, no payroll",
-      outcome: "CONSENT", reportKind: "SELF_EMPLOYED",
-      firstName: "Dev", lastName: "Ramanathan", dob: "1990-06-21", niNumber: "QQ123458C",
-      addressLine1: "9 Pilgrim Street", postalCode: "NE1 6QE",
-      email: "dev.ramanathan@example.com", mobile: "07700 900103",
-      customerReference: "ABC-1043", employerName: "Quayside Joinery",
-      workEmail: "dev@quayside-joinery.example", workPhone: "0191 498 0103",
-      verificationType: "VOI", identifyingPurpose: "CC",
-    },
-    {
-      label: "Josie Hartnell — no PAYE or SA302 record found",
-      outcome: "NO_RECORD",
-      firstName: "Josie", lastName: "Hartnell", dob: "1996-02-09", niNumber: "QQ123459C",
-      addressLine1: "22 Dean Street", postalCode: "NE1 1PG",
-      email: "josie.hartnell@example.com", mobile: "07700 900104",
-      customerReference: "ABC-1044", employerName: "",
-      workEmail: "josie.hartnell@work.example", workPhone: "0191 498 0104",
-      verificationType: "VOE", identifyingPurpose: "ES",
     },
     {
       label: "Imran Chaudhary — company director (commercial): SA302 only",
@@ -2052,6 +2020,28 @@
       customerReference: "ABC-1047", employerName: "Brightwell Retail Ltd",
       workEmail: "r.whitaker@brightwell-retail.example", workPhone: "0191 498 0106",
       queryCategory: "COMMERCIAL", verificationType: "VOI", identifyingPurpose: "MO",
+    },
+    {
+      label: "Marcy Okonjo — PAYE payroll only (no SA302), needs HMRC consent",
+      // PAYE only, as the label says: employed, no Self Assessment return. This
+      // was MIXED, so the usual case showed self-employment and an SA302 title.
+      outcome: "CONSENT", reportKind: "PAYE_ONLY",
+      firstName: "Marcy", lastName: "Okonjo", dob: "1985-03-14", niNumber: "QQ123456C",
+      addressLine1: "12 Quayside", postalCode: "NE1 1AQ",
+      email: "marcy.okonjo@example.com", mobile: "07700 900102",
+      customerReference: "ABC-1042", employerName: "Northgate Logistics Ltd",
+      workEmail: "m.okonjo@northgate-logistics.example", workPhone: "0191 498 0102",
+      verificationType: "VOI", identifyingPurpose: "MO",
+    },
+    {
+      label: "Dev Ramanathan — self-employed: SA302 only, no payroll",
+      outcome: "CONSENT", reportKind: "SELF_EMPLOYED",
+      firstName: "Dev", lastName: "Ramanathan", dob: "1990-06-21", niNumber: "QQ123458C",
+      addressLine1: "9 Pilgrim Street", postalCode: "NE1 6QE",
+      email: "dev.ramanathan@example.com", mobile: "07700 900103",
+      customerReference: "ABC-1043", employerName: "Quayside Joinery",
+      workEmail: "dev@quayside-joinery.example", workPhone: "0191 498 0103",
+      verificationType: "VOI", identifyingPurpose: "CC",
     },
   ];
 
