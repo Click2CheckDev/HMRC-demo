@@ -935,6 +935,38 @@
     .crumb { padding: 14px 16px 0; font-size: 13px; }
     main { padding: 12px 16px 40px; }
   }
+
+  /* ---------- The report as a document, 1 Dec 2026 ----------
+     Laid out like the sandbox's own documents (the hub's Credit Report): logo, dark title, pink bands
+     for the sections, label-and-value rows and tables with shaded alternate rows, figures on the right. */
+  #result-view, #pd-report-panel { position: relative; }
+  #result-view .stamp-wrap { display: none; }
+  .doc-logo, .card.wide.report-card > .doc-logo { position: absolute; top: 28px; right: 32px; height: 34px; width: auto; }
+  #pd-report-panel .doc-logo { top: 0; right: 0; height: 28px; }
+  #result-view h1.title, #pd-report-panel .doc-title { color: #1c1b1f; font-weight: 700; font-size: 24px; padding-right: 170px; }
+  #result-view .eyebrow { margin-bottom: 4px; }
+  #result-view .section, #pd-report-panel .section { margin-bottom: 22px; }
+  #result-view .section h2, #pd-report-panel .section h2 {
+    background: var(--brand); color: #fff; font-size: 14px; font-weight: 700;
+    border: 0; padding: 7px 12px; margin: 0 0 6px; line-height: 1.3; border-radius: 0;
+  }
+  #result-view .section-note, #pd-report-panel .section-note { color: #7b7b7b; font-size: 12px; margin: 4px 0 6px; font-style: normal; }
+  #result-view .row, #pd-report-panel .row { border-bottom: 0; padding: 7px 12px; font-size: 13.5px; }
+  #result-view .section .row:nth-of-type(even), #pd-report-panel .section .row:nth-of-type(even) { background: #f1f1f2; }
+  #result-view .row .label, #pd-report-panel .row .label { color: #1c1b1f; font-weight: 700; }
+  #result-view .row .value, #pd-report-panel .row .value { color: #1c1b1f; }
+  #result-view .employer, #pd-report-panel .employer { font-weight: 700; color: #1c1b1f; margin: 14px 0 6px; }
+  #result-view .status-badge, #pd-report-panel .status-badge { display: block; color: #7b7b7b; font-weight: 400; font-size: 12px;
+    background: none; padding: 0; border-radius: 0; }
+  #result-view .table-scroll, #pd-report-panel .table-scroll { border: 0; border-radius: 0; }
+  #result-view table th, #pd-report-panel table th { background: #fff; color: #1c1b1f; font-weight: 700; font-size: 13px; border-bottom: 1px solid #dfe1e6; }
+  #result-view table td, #pd-report-panel table td { border-bottom: 0; font-size: 13px; }
+  #result-view table tbody tr:nth-child(even) td, #pd-report-panel table tbody tr:nth-child(even) td { background: #f1f1f2; }
+  #result-view table.money th:not(:first-child), #pd-report-panel table.money th:not(:first-child) { text-align: right; }
+  @media (max-width: 820px) {
+    .doc-logo, .card.wide.report-card > .doc-logo { position: static; display: block; margin-bottom: 10px; height: 26px; }
+    #result-view h1.title, #pd-report-panel .doc-title { padding-right: 0; font-size: 20px; }
+  }
 </style>
 </head>
 <body>
@@ -1285,6 +1317,7 @@
     <div class="stamp-wrap">
       <div class="stamp"><span>MATCH<br/>FOUND</span></div>
     </div>
+    <img class="doc-logo" src="logo.png" alt="Click2Check" onerror="this.style.display='none'" />
 
     <div class="eyebrow muted" id="result-case-id"></div>
     <!-- Named from the report's contents, not hardcoded -- see documentTitle. -->
@@ -1318,32 +1351,32 @@
     </div>
 
     <div class="section" id="r-sec-payroll">
-      <h2>Payroll HMRC Data</h2>
+      <h2>Payroll HMRC Data (PAYE)</h2>
       <div id="r-payroll-employers"></div>
     </div>
 
     <div class="section" id="r-sec-self-employment">
-      <h2>Self-Employment Income</h2>
+      <h2>Self-Employment Income (SA302)</h2>
       <div id="r-self-employment"></div>
     </div>
 
     <div class="section" id="r-sec-other-income">
-      <h2>Other Sources of Income</h2>
+      <h2>Other Sources of Income (SA302)</h2>
       <div id="r-other-income"></div>
     </div>
 
     <div class="section" id="r-sec-interest-dividends">
-      <h2>Interest and Dividends</h2>
+      <h2>Interest and Dividends (SA302)</h2>
       <div id="r-interest-dividends"></div>
     </div>
 
     <div class="section" id="r-sec-property">
-      <h2>UK Property Income</h2>
+      <h2>UK Property Income (SA302)</h2>
       <div id="r-property"></div>
     </div>
 
     <div class="section" id="r-sec-holiday-lettings">
-      <h2>Furnished Holiday Lettings</h2>
+      <h2>Furnished Holiday Lettings (SA302)</h2>
       <div id="r-holiday-lettings"></div>
     </div>
 
@@ -1506,6 +1539,7 @@
     <!-- The same heading the result screen and the PDF carry. This panel had no
          document title at all, so the downloaded file announced itself as
          something the page it came from never named. -->
+    <img class="doc-logo" src="logo.png" alt="Click2Check" onerror="this.style.display='none'" />
     <h2 class="doc-title"><span id="pd-doc-title"></span> <span class="doc-title-demo">Demo data</span></h2>
     <div class="report-top">
     <div class="section sec-order">
@@ -1535,32 +1569,32 @@
     </div>
 
     <div class="section" id="pd-sec-payroll">
-      <h2>Payroll HMRC Data</h2>
+      <h2>Payroll HMRC Data (PAYE)</h2>
       <div id="pd-payroll-employers"></div>
     </div>
 
     <div class="section" id="pd-sec-self-employment">
-      <h2>Self-Employment Income</h2>
+      <h2>Self-Employment Income (SA302)</h2>
       <div id="pd-self-employment"></div>
     </div>
 
     <div class="section" id="pd-sec-other-income">
-      <h2>Other Sources of Income</h2>
+      <h2>Other Sources of Income (SA302)</h2>
       <div id="pd-other-income"></div>
     </div>
 
     <div class="section" id="pd-sec-interest-dividends">
-      <h2>Interest and Dividends</h2>
+      <h2>Interest and Dividends (SA302)</h2>
       <div id="pd-interest-dividends"></div>
     </div>
 
     <div class="section" id="pd-sec-property">
-      <h2>UK Property Income</h2>
+      <h2>UK Property Income (SA302)</h2>
       <div id="pd-property"></div>
     </div>
 
     <div class="section" id="pd-sec-holiday-lettings">
-      <h2>Furnished Holiday Lettings</h2>
+      <h2>Furnished Holiday Lettings (SA302)</h2>
       <div id="pd-holiday-lettings"></div>
     </div>
 
@@ -2080,191 +2114,179 @@
   }
 
   // ---------- PDF generation (real, via jsPDF) ----------
+  // Laid out like the sandbox's own documents (the hub's Credit Report, credit_combined.html):
+  // logo, dark title with a grey line under it, pink bands for the sections, plain tables with
+  // bold headings and shaded alternate rows, figures on the right, and a footer on every page.
+  // The logo file is 2492 px wide; drawn at full size it made a 10 MB PDF. Shrunk to what an
+  // A4 page needs first.
+  let LOGO_DATA = null;
+  (() => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 440; canvas.height = Math.round(440 * img.naturalHeight / img.naturalWidth);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        LOGO_DATA = canvas.toDataURL("image/png");
+      } catch (e) { LOGO_DATA = null; }   // e.g. opened from disk, where the canvas can't be read
+    };
+    img.src = "logo.png";
+  })();
+
   function downloadReportPdf(order) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "pt", format: "a4" });
-    const marginX = 48;
+    const marginX = 42;
+    const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
-    let y = 56;
-    const BRAND = "#e61758", INK = "#1c1b1f", MUTED = "#7b7b7b", BORDER = "#dfe1e6", LIGHT_ROW = "#f3f4f6";
+    const contentWidth = pageWidth - marginX * 2;
+    let y = 46;
+    const BRAND = "#e61758", INK = "#1c1b1f", MUTED = "#7b7b7b", BORDER = "#dfe1e6", STRIPE = "#f1f1f2";
+    const title = documentTitle(order.report);
+    const fullName = order.payload.firstName + " " + order.payload.lastName;
 
     function ensureSpace(needed) {
-      if (y + needed > pageHeight - 50) {
-        doc.addPage();
-        y = 56;
-      }
+      if (y + needed > pageHeight - 56) { doc.addPage(); y = 46; }
     }
-    function sectionHeading(text) {
-      ensureSpace(30);
-      doc.setTextColor(BRAND); doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-      doc.text(text, marginX, y);
-      y += 10;
+    function band(text) {
+      ensureSpace(60);
+      y += 6;
+      doc.setFillColor(BRAND); doc.rect(marginX, y, contentWidth, 20, "F");
+      doc.setTextColor("#ffffff"); doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
+      doc.text(text, marginX + 8, y + 13.5);
+      y += 26;
+    }
+    function note(text) {
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(MUTED);
+      const lines = doc.splitTextToSize(text, contentWidth);
+      ensureSpace(lines.length * 10 + 4);
+      doc.text(lines, marginX, y + 8);
+      y += lines.length * 10 + 8;
+    }
+    const base = {
+      theme: "plain",
+      margin: { left: marginX, right: marginX, bottom: 56 },
+      styles: { font: "helvetica", fontSize: 8.5, textColor: INK, cellPadding: { top: 4, bottom: 4, left: 6, right: 6 } },
+      alternateRowStyles: { fillColor: STRIPE },
+    };
+    // Label and value, as the sandbox documents set out a person's details.
+    function details(rows) {
+      doc.autoTable({ ...base, startY: y, body: rows,
+        columnStyles: { 0: { fontStyle: "bold", cellWidth: 190 } } });
+      y = doc.lastAutoTable.finalY + 8;
+    }
+    // A table with headings. Columns of money sit on the right, headings and all.
+    function grid(head, rows) {
+      const money = head.map((_, i) => rows.length > 0 && rows.every(r => /^-?£|^-$/.test(String(r[i]))) && rows.some(r => /£/.test(String(r[i]))));
+      doc.autoTable({ ...base, startY: y, head: [head], body: rows,
+        headStyles: { fontStyle: "bold", textColor: INK, lineWidth: { bottom: 0.75 }, lineColor: BORDER },
+        didParseCell: (d) => { if (money[d.column.index]) d.cell.styles.halign = "right"; } });
+      y = doc.lastAutoTable.finalY + 8;
     }
 
     // Same two functions the page uses, so the file cannot describe a different
     // document from the screen it was downloaded from.
     const show = sectionVisibility(order.report);
 
-    doc.setFont("helvetica", "bold"); doc.setFontSize(20); doc.setTextColor(BRAND);
-    // split, because "Employment and Self Assessment Income Verification (DEMO)"
-    // runs off the side of an A4 page as one line.
-    const titleLines = doc.splitTextToSize(
-      documentTitle(order.report) + " (DEMO)", doc.internal.pageSize.getWidth() - marginX * 2
-    );
+    if (LOGO_DATA) {
+      doc.addImage(LOGO_DATA, "PNG", pageWidth - marginX - 110, y - 18, 110, 27);
+    }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(19); doc.setTextColor(INK);
+    const titleLines = doc.splitTextToSize(title, contentWidth - 130);
     doc.text(titleLines, marginX, y);
-    y += 20 * titleLines.length + 8;
+    y += 19 * titleLines.length;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(MUTED);
+    doc.text(fullName + " · made " + new Date(order.createdAt).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })
+      + " · from HMRC records · demo data", marginX, y);
+    y += 14;
 
     const purposeLabel = PURPOSE_LABELS[order.payload.identifyingPurpose] || order.payload.identifyingPurpose;
 
-    sectionHeading("Order Information");
-    doc.autoTable({
-      startY: y, theme: "grid",
-      styles: { font: "helvetica", fontSize: 9, textColor: INK, lineColor: BORDER },
-      margin: { left: marginX, right: marginX },
-      body: [
-        ["Report Date", new Date(order.createdAt).toLocaleString("en-GB")],
-        ["Permissible Purpose", purposeLabel],
-        ["Tracking Number", order.transactionNumber],
-        ["Customer Reference Number", order.payload.customerReference || "-"],
-      ],
-    });
-    y = doc.lastAutoTable.finalY + 22;
+    band("Order Information");
+    details([
+      ["Report Date", new Date(order.createdAt).toLocaleString("en-GB")],
+      ["Permissible Purpose", purposeLabel],
+      ["Tracking Number", order.transactionNumber],
+      ["Customer Reference Number", order.payload.customerReference || "-"],
+    ]);
 
-    sectionHeading("Collected Personal Information");
-    doc.setFont("helvetica", "italic"); doc.setFontSize(8.5); doc.setTextColor(MUTED);
-    doc.text("The following personal information was collected as part of the order request", marginX, y);
-    y += 8;
-    doc.autoTable({
-      startY: y, theme: "grid",
-      styles: { font: "helvetica", fontSize: 9, textColor: INK, lineColor: BORDER },
-      margin: { left: marginX, right: marginX },
-      body: [
-        ["Name", order.payload.firstName + " " + order.payload.lastName],
-        ["Date of Birth", new Date(order.payload.dob).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })],
-        ["Address", order.payload.addressLine1 + ", " + order.payload.postalCode],
-        ["Current Employment – Employer Name", order.payload.employerName || "-"],
-        ["Current Employment – Work Email", order.payload.workEmail || "-"],
-        ["Current Employment – Work Phone Number", order.payload.workPhone || "-"],
-      ],
-    });
-    y = doc.lastAutoTable.finalY + 22;
+    band("Collected Personal Information");
+    note("The following personal information was collected as part of the order request.");
+    details([
+      ["Name", fullName],
+      ["Date of Birth", new Date(order.payload.dob).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })],
+      ["Address", order.payload.addressLine1 + ", " + order.payload.postalCode],
+      ["Current Employment – Employer Name", order.payload.employerName || "-"],
+      ["Current Employment – Work Email", order.payload.workEmail || "-"],
+      ["Current Employment – Work Phone Number", order.payload.workPhone || "-"],
+    ]);
 
     // Only when HMRC returned a name or address. A self-employed or commercial
-    // report has no employeeInformation to take them from, so this section
-    // previously printed two blank rows -- which reads as "HMRC could not
-    // confirm who they are", rather than "we never asked payroll".
+    // report has no employeeInformation to take them from.
     if (show["sec-retrieved"]) {
-      sectionHeading("Retrieved Personal Information");
-      doc.autoTable({
-        startY: y, theme: "grid",
-        styles: { font: "helvetica", fontSize: 9, textColor: INK, lineColor: BORDER },
-        margin: { left: marginX, right: marginX },
-        body: [
-          ["Name", order.report.retrievedName || "-"],
-          ["Address", order.report.retrievedAddress || "-"],
-        ],
-      });
-      y = doc.lastAutoTable.finalY + 22;
+      band("Retrieved Personal Information");
+      details([
+        ["Name", order.report.retrievedName || "-"],
+        ["Address", order.report.retrievedAddress || "-"],
+      ]);
     }
 
     if (show["sec-payroll"]) {
-    sectionHeading("Payroll HMRC Data");
-
-    order.report.employers.forEach(entry => {
-      ensureSpace(40);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(INK);
-      doc.text(entry.employerName + "  First Pay Date: " + entry.firstPayDate + "  Last Pay Date: " + entry.lastPayDate, marginX, y);
-      y += 10;
-
-      doc.autoTable({
-        startY: y, theme: "grid",
-        head: [["Year", "Total Gross Income"]],
-        body: entry.annual.map(a => [a.period, fmtMoney(a.taxableIncome)]),
-        styles: { font: "helvetica", fontSize: 9, textColor: INK, lineColor: BORDER },
-        headStyles: { fillColor: LIGHT_ROW, textColor: INK, fontStyle: "bold" },
-        margin: { left: marginX, right: marginX },
+      band("Payroll HMRC Data (PAYE)");
+      order.report.employers.forEach(entry => {
+        ensureSpace(70);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(INK);
+        doc.text(entry.employerName, marginX, y + 8);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(MUTED);
+        doc.text("First pay date " + entry.firstPayDate + "  ·  Last pay date " + entry.lastPayDate, marginX, y + 20);
+        y += 28;
+        grid(["Year", "Total Gross Income"], entry.annual.map(a => [a.period, fmtMoney(a.taxableIncome)]));
+        if (entry.payPeriod.length) {
+          grid(["Pay Date", "Gross Earnings", "Tax Deduction", "National Insurance Deduction"],
+            entry.payPeriod.map(p => [p.payDate, fmtMoney(p.taxableIncome), fmtMoney(p.taxDeduction), fmtMoney(p.niDeduction)]));
+        }
+        y += 6;
       });
-      y = doc.lastAutoTable.finalY + 12;
-
-      if (entry.payPeriod.length) {
-        doc.autoTable({
-          startY: y, theme: "grid",
-          head: [["Pay Date", "Gross Earnings", "Tax Deduction", "National Insurance Deduction"]],
-          body: entry.payPeriod.map(p => [p.payDate, fmtMoney(p.taxableIncome), fmtMoney(p.taxDeduction), fmtMoney(p.niDeduction)]),
-          styles: { font: "helvetica", fontSize: 9, textColor: INK, lineColor: BORDER },
-          headStyles: { fillColor: LIGHT_ROW, textColor: INK, fontStyle: "bold" },
-          margin: { left: marginX, right: marginX },
-        });
-        y = doc.lastAutoTable.finalY + 10;
-      }
-
-      doc.setFont("helvetica", "italic"); doc.setFontSize(8); doc.setTextColor(MUTED);
-      doc.text(
-        "Note: The date of payment as it was reported to HMRC. Taxable income is defined as gross income less any\npre-tax deductions. The First and Last Pay Date is an indication of time with the employer.",
-        marginX, y
-      );
-      y += 26;
-    });
-    }
-
-    // One helper for the five tabular sections, instead of the same twenty
-    // lines five times. The repetition is what let whole sections be forgotten
-    // here while they rendered perfectly well on the page.
-    function tableSection(key, heading, head, rows) {
-      if (!show[key]) return;
-      ensureSpace(60);
-      sectionHeading(heading);
-      doc.autoTable({
-        startY: y, theme: "grid",
-        head: [head],
-        body: rows,
-        styles: { font: "helvetica", fontSize: 9, textColor: INK, lineColor: BORDER },
-        headStyles: { fillColor: LIGHT_ROW, textColor: INK, fontStyle: "bold" },
-        margin: { left: marginX, right: marginX },
-      });
-      y = doc.lastAutoTable.finalY + 22;
+      note("The date of payment as it was reported to HMRC. Taxable income is gross income less any pre-tax deductions. The first and last pay dates indicate time with the employer.");
     }
 
     // Same columns, same order and same notes as the page: both read SECTION_TABLES.
     [
-      ["sec-self-employment", "Self-Employment Income", "selfEmployment"],
-      ["sec-other-income", "Other Sources of Income", "otherIncome"],
-      ["sec-interest-dividends", "Interest and Dividends", "interestDividends"],
-      ["sec-property", "UK Property Income", "property"],
-      ["sec-holiday-lettings", "Furnished Holiday Lettings", "holidayLettings"],
+      ["sec-self-employment", "Self-Employment Income (SA302)", "selfEmployment"],
+      ["sec-other-income", "Other Sources of Income (SA302)", "otherIncome"],
+      ["sec-interest-dividends", "Interest and Dividends (SA302)", "interestDividends"],
+      ["sec-property", "UK Property Income (SA302)", "property"],
+      ["sec-holiday-lettings", "Furnished Holiday Lettings (SA302)", "holidayLettings"],
       ["sec-taxes", "Taxes Paid", "taxesPaid"],
-      ["sec-tax-position", "Self Assessment Tax Position", "taxPosition"],
+      ["sec-tax-position", "Self Assessment Tax Position (SA302)", "taxPosition"],
     ].forEach(([key, heading, field]) => {
+      if (!show[key]) return;
       const spec = SECTION_TABLES[field];
-      tableSection(key, heading, spec.head, (order.report[field] || []).map(spec.row).map(r => r.map(String)));
-      if (show[key] && spec.note) {
-        doc.setFont("helvetica", "italic"); doc.setFontSize(8); doc.setTextColor(MUTED);
-        doc.text(doc.splitTextToSize(spec.note, doc.internal.pageSize.getWidth() - marginX * 2), marginX, y - 12);
-        y += 8;
-      }
+      band(heading);
+      grid(spec.head, (order.report[field] || []).map(spec.row).map(r => r.map(String)));
+      if (spec.note) note(spec.note);
     });
 
     ensureSpace(40);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(BRAND);
-    doc.text(
-      "This is a DEMO document generated from fictional test data for review purposes only.\nIt is not a real verification report and must not be used as evidence of income, employment, or identity.",
-      marginX, y
-    );
+    y += 8;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(BRAND);
+    doc.text(doc.splitTextToSize(
+      "This is a DEMO document generated from fictional test data for review purposes only. It is not a real verification report and must not be used as evidence of income, employment, or identity.",
+      contentWidth), marginX, y);
 
-    // Large diagonal watermark on every page -- makes it unmistakable this
-    // isn't a real verification document, even if printed or screenshotted.
+    // Footer and watermark on every page.
     const pageCount = doc.internal.getNumberOfPages();
     for (let i = 1; i <= pageCount; i++) {
       doc.setPage(i);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(MUTED);
+      doc.text(title + " · " + fullName + " · Click2Check", marginX, pageHeight - 26);
+      doc.text("Page " + i + " of " + pageCount, pageWidth - marginX, pageHeight - 26, { align: "right" });
       doc.saveGraphicsState();
-      doc.setGState(new doc.GState({ opacity: 0.12 }));
+      doc.setGState(new doc.GState({ opacity: 0.07 }));
       doc.setTextColor(BRAND);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(72);
-      doc.text("DEMO ONLY", doc.internal.pageSize.getWidth() / 2, doc.internal.pageSize.getHeight() / 2, {
-        angle: 35,
-        align: "center",
-      });
+      doc.text("DEMO ONLY", pageWidth / 2, pageHeight / 2, { angle: 35, align: "center" });
       doc.restoreGraphicsState();
     }
 
@@ -2479,13 +2501,21 @@
     list.querySelectorAll("li").forEach(li => {
       li.addEventListener("click", () => {
         if (li.dataset.ours !== "1") return;   // the decoys are scenery
-        list.querySelectorAll("li").forEach(x => x.classList.remove("selected", "unread"));
-        li.classList.add("selected");
-        document.getElementById("inbox-empty").classList.add("hidden");
-        document.getElementById("inbox-message").classList.remove("hidden");
-        document.getElementById("inbox-unread").textContent = "";
+        openOurEmail();
       });
     });
+  }
+
+  // Selects Click2Check's email and shows it in the reading pane.
+  function openOurEmail() {
+    const list = document.getElementById("inbox-list");
+    const li = list.querySelector('li[data-ours="1"]');
+    if (!li) return;
+    list.querySelectorAll("li").forEach(x => x.classList.remove("selected", "unread"));
+    li.classList.add("selected");
+    document.getElementById("inbox-empty").classList.add("hidden");
+    document.getElementById("inbox-message").classList.remove("hidden");
+    document.getElementById("inbox-unread").textContent = "";
   }
 
   function renderEmailBody(order) {
@@ -2550,6 +2580,10 @@
     inboxTimer = setTimeout(() => {
       if (inboxOrder === order && !inboxView.classList.contains("hidden")) {
         renderInboxList(order, true);
+        // Then it opens by itself, as a phone does when you tap the notification.
+        inboxTimer = setTimeout(() => {
+          if (inboxOrder === order && !inboxView.classList.contains("hidden")) openOurEmail();
+        }, 900);
       }
     }, 700);
   }
